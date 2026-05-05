@@ -1,0 +1,74 @@
+# ── Node.js ──────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.pnp.*
+.yarn/cache
+.yarn/unplugged
+
+# ── Maven / Java ─────────────────────────────────────────────────────────────
+services/order-service/target/
+services/order-service/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+.project
+.classpath
+.settings/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+kubeconfig
+kubeconfig.*
+secrets.yaml
+secrets.yml
+
+# ── Helm ──────────────────────────────────────────────────────────────────────
+charts/
+*.tgz
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+.dockerignore.local
+
+# ── Logs & output ─────────────────────────────────────────────────────────────
+*.log
+logs/
+screenshots/
+
+# ── Temp ──────────────────────────────────────────────────────────────────────
+*.tmp
+*.swp
+*.bak

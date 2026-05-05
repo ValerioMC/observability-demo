@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recommendation-agent
+  namespace: apps
+  labels:
+    app: recommendation-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: recommendation-agent
+  template:
+    metadata:
+      labels:
+        app: recommendation-agent
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8082"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+        - name: recommendation-agent
+          image: recommendation-agent:dev
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8082
+          env:
+            - name: OTEL_COLLECTOR_HOST
+              value: "otel-collector.observability.svc.cluster.local"
+            - name: SERVICE_NAME
+              value: "recommendation-agent"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8082
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3

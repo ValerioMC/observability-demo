@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: order-service
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://${OTEL_COLLECTOR_HOST:otel-collector.observability.svc.cluster.local}:4318/v1/traces
+
+logging:
+  config: classpath:logback-spring.xml
+
+inventory:
+  service:
+    url: http://${INVENTORY_SERVICE_HOST:inventory-service.apps.svc.cluster.local}:8081
+
+recommendation:
+  service:
+    url: http://${RECOMMENDATION_SERVICE_HOST:recommendation-agent.apps.svc.cluster.local}:8082
